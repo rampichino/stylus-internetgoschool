@@ -39,6 +39,8 @@ Install the **Stylus** browser extension: [Chrome](https://chrome.google.com/web
 
 Stylus checks the link for new versions and updates the style for you. Your theme choices are kept.
 
+> **Keep the site's color scheme on Light.** In **My Stuff > Preferences > Appearance**, set **Color scheme** to **Light**. The style's own day and night themes take care of dark mode, and the site's Dark and Auto schemes clash with them.
+
 If you installed an earlier version by copy and paste, delete that style in Stylus after installing this one, so the two don't mix their colors.
 
 ### Install by copy and paste

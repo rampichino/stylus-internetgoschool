@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Internet Go School Themes
 @namespace      github.com/rampichino/stylus-internetgoschool
-@version        2.6.9
+@version        2.6.10
 @description    Ten themes for internetgoschool.com (Classic green, Kaya wood, Momiji, Seigaiha sea, Kaki persimmon, Fuji at dawn, Sakura, Karesansui, Dark mode, Chōchin lanterns) with automatic day/night switching.
 @author         rampichino
 @homepageURL    https://github.com/rampichino/stylus-internetgoschool
@@ -4662,6 +4662,17 @@ all
         background-color: transparent !important;
         border: 1px solid var(--igs-border-strong) !important;
         color: var(--igs-text) !important;
+    }
+
+    /* Appearance > Go board: the style draws its own light and dark
+       themes on top of the site's light scheme, so the per-scheme board
+       picker doesn't apply. Hide the whole section (heading, hint, both
+       scheme cards, footnote). The README says to keep the site on Light. */
+    .pane__body h3:has(+ p.hint + .cards > .scheme-card),
+    .pane__body p.hint:has(+ .cards > .scheme-card),
+    .pane__body .cards:has(> .scheme-card),
+    .pane__body .cards:has(> .scheme-card) + p.foot {
+        display: none !important;
     }
 
     /* LECTURES VIEWER */

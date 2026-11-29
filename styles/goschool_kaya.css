@@ -3276,6 +3276,17 @@
         color: var(--igs-text) !important;
     }
 
+    /* Appearance > Go board: the style draws its own light and dark
+       themes on top of the site's light scheme, so the per-scheme board
+       picker doesn't apply. Hide the whole section (heading, hint, both
+       scheme cards, footnote). The README says to keep the site on Light. */
+    .pane__body h3:has(+ p.hint + .cards > .scheme-card),
+    .pane__body p.hint:has(+ .cards > .scheme-card),
+    .pane__body .cards:has(> .scheme-card),
+    .pane__body .cards:has(> .scheme-card) + p.foot {
+        display: none !important;
+    }
+
     /* LECTURES VIEWER */
     div.view-port.view-port {
         background-color: var(--igs-bg);
