@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Internet Go School Themes
 @namespace      github.com/rampichino/stylus-internetgoschool
-@version        2.6.8
+@version        2.6.9
 @description    Ten themes for internetgoschool.com (Classic green, Kaya wood, Momiji, Seigaiha sea, Kaki persimmon, Fuji at dawn, Sakura, Karesansui, Dark mode, Chōchin lanterns) with automatic day/night switching.
 @author         rampichino
 @homepageURL    https://github.com/rampichino/stylus-internetgoschool
@@ -1501,6 +1501,8 @@ all
         --nav-text-color:                   var(--igs-nav-text);
         --nav-background-hover-color:       var(--igs-nav-hover);
         --nav-text-hover-color:             var(--igs-nav-text-hover);
+        --nav-background-active-color:      var(--igs-nav-hover);         /* hover / open item (site renamed hover to active) */
+        --nav-text-active-color:            var(--igs-nav-text-hover);
         --nav-background-current-color:     var(--igs-accent-strong);
         --nav-text-current-color:           var(--igs-on-accent);
         --nav-text-current-strong-color:    var(--igs-on-accent);
@@ -1508,6 +1510,7 @@ all
         --nav-menu-background-color:        var(--igs-surface);
         --nav-menu-border-color:            var(--igs-border);
         --nav-menu-background-hover-color:  var(--igs-hover);
+        --nav-menu-background-active-color: var(--igs-hover);
         --nav-menu-background-current-color: var(--igs-accent-strong);
         --nav-menu-text-current-color:      var(--igs-on-accent);
         --nav-menu-divider-color:           var(--igs-border);
@@ -1676,6 +1679,7 @@ all
        keeps its full height and the drop-downs stay where they were;
        ::before is the site's triangle pointing at an open submenu) */
     .nav__main-menu__container ul > li {
+        color: var(--igs-nav-text);   /* the site no longer reads --nav-text-color */
         border: 0 !important;
         background: transparent !important;
         isolation: isolate;
