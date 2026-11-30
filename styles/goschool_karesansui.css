@@ -3579,6 +3579,44 @@
         color: var(--igs-text);
     }
 
+    /* phones: the question ("Take the corner.") at reading size, not
+       24px; the "1 of 20" count clear of the screen edge; and room under
+       the rating buttons so they don't sit on the bottom edge */
+    @media (max-width: 560px) {
+        .comments.comments {
+            font-size: 17px;
+            line-height: 1.35;
+        }
+
+        .p-page > .prog-cont.prog-cont > .text-block.text-block {   /* the site pins it with an !important rule */
+            left: auto !important;
+            right: 8px !important;
+        }
+
+        .p-page {
+            padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+        }
+
+        /* "problem: 1068_10 seen 1 minute ago": not needed while solving,
+           so the board gets the room */
+        .p-page > .header.info > small {
+            display: none !important;
+        }
+
+        /* the hint row: the site fixes it at 6rem (72px); it takes only
+           what the pill needs (or the lesson name card, once revealed) */
+        .p-page > .header.info.header.info {
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 6px 0 8px !important;
+        }
+
+        .p-page > .header.info .igs-btn.igs-btn {
+            padding: 2px 12px 2px 9px !important;
+            font-size: 12px;
+        }
+    }
+
     .header a {
         color: var(--igs-text);
     }
@@ -3683,12 +3721,13 @@
         color: var(--igs-muted);
     }
 
-    /* phones: five buttons side by side don't fit with icon and label in
-       a row (the page scrolled sideways), so the icon sits above the
-       label, and the row grows to fit them */
+    /* phones: five labelled buttons don't fit side by side (the page
+       scrolled sideways, then "Discuss (16)" ran out of its button), so
+       the toolbar shows the icons only: the stone, back arrow, restart,
+       eye and speech bubble */
     @media (max-width: 560px) {
         .p-page > .cont.navigation {
-            gap: 4px;
+            gap: 6px;
             height: auto !important;
             margin-bottom: 6px;
             padding: 0 8px !important;
@@ -3701,22 +3740,25 @@
 
         .p-page > .cont.navigation .igs-btn,
         .p-page > .cont.navigation .stone-container {
-            flex-direction: column;
-            gap: 3px;
-            height: 48px;
-            padding: 4px 2px !important;
-            font-size: 11px !important;
-            line-height: 1.1;
-            white-space: nowrap;
+            gap: 0;
+            height: 42px;
+            padding: 0 !important;
+            font-size: 0 !important;
+        }
+
+        .p-page > .cont.navigation .igs-btn::before {
+            width: 21px;
+            height: 21px;
+            opacity: .85;
         }
 
         .p-page > .cont.navigation .stone-container .stone-img {
-            width: 20px;
-            height: 20px;
+            width: 24px;
+            height: 24px;
         }
 
         .p-page > .cont.navigation .stone-container::after {
-            font-size: 11px;
+            display: none;
         }
     }
 
@@ -4749,6 +4791,15 @@
 
     span:has(> .level-tree1) > :last-child {
         border-bottom: 0 !important;
+    }
+
+    /* phones: each open level was indented 10px more (30px for a
+       lesson), which left lesson names a word per line; the steps
+       shrink to 4px */
+    @media (max-width: 560px) {
+        .indent-tree2 { margin-left: 4px !important; }
+        .indent-tree3 { margin-left: 8px !important; }
+        .indent-tree4 { margin-left: 12px !important; }
     }
 
     .level-tree1:has(+ .level-tree2) {
