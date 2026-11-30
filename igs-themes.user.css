@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Internet Go School Themes
 @namespace      github.com/rampichino/stylus-internetgoschool
-@version        2.7.6
+@version        2.7.7
 @description    Ten themes for internetgoschool.com (Classic green, Kaya wood, Momiji, Seigaiha sea, Kaki persimmon, Fuji at dawn, Sakura, Karesansui, Dark mode, Chōchin lanterns) with automatic day/night switching.
 @author         rampichino
 @homepageURL    https://github.com/rampichino/stylus-internetgoschool
@@ -8070,15 +8070,18 @@ all
             padding: 0 4px;
         }
 
-        .control-bar__body__btn-group {
-            min-width: 0;
-        }
-
         .control-bar .player-icon.player-icon {
-            margin: 0 6px;
+            margin: 0 5px;
         }
 
-        .control-bar .timer-display {
+        /* the time never shrinks or clips ("0:00/6:3" was cut off) */
+        .control-bar .timer-display.timer-display {
+            flex: none;
+            width: auto !important;
+            min-width: max-content;
+            overflow: visible;
+            padding: 0 2px;
+            font-size: 12px;
             white-space: nowrap;
         }
     }

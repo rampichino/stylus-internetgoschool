@@ -6682,15 +6682,18 @@
             padding: 0 4px;
         }
 
-        .control-bar__body__btn-group {
-            min-width: 0;
-        }
-
         .control-bar .player-icon.player-icon {
-            margin: 0 6px;
+            margin: 0 5px;
         }
 
-        .control-bar .timer-display {
+        /* the time never shrinks or clips ("0:00/6:3" was cut off) */
+        .control-bar .timer-display.timer-display {
+            flex: none;
+            width: auto !important;
+            min-width: max-content;
+            overflow: visible;
+            padding: 0 2px;
+            font-size: 12px;
             white-space: nowrap;
         }
     }
