@@ -4,11 +4,15 @@ Ten custom themes for [internetgoschool.com](https://internetgoschool.com): the 
 
 [![The ten themes on the dashboard](images/themes_overview.jpg)](images/themes_overview.jpg)
 
+> [!TIP]
+> **📱 Works on your phone too!** Install **[Firefox for Android](https://play.google.com/store/apps/details?id=org.mozilla.firefox)**, add the **[Stylus](https://addons.mozilla.org/en-US/android/addon/styl-us/)** extension from Firefox's Add-ons menu, then open the [install link](#install-recommended) below. The style has a phone layout: a readable menu, toolbars that fit the screen and boards edge to edge. (Chrome on Android does not support extensions.)
+
 > **⚠️ DISCLAIMER**: This is an **unofficial** user-created style modification for Internet Go School. It is **not affiliated with, endorsed by, or officially supported** by internetgoschool.com or its developers. This style is developed and maintained for personal use.
 
 ## Features
 
 - **Ten Themes**: Classic green plus nine new light and dark themes, all with readable contrast
+- **📱 Phone Layout**: Works on Android with Firefox and Stylus: readable menu, toolbars that fit the screen, boards edge to edge
 - **Day and Night**: Follows your system's light/dark setting, or stays on one theme
 - **Automatic Updates**: Installed from a link, Stylus keeps the style up to date
 - **Navigation**: Styled main menu with hover effects and active states
@@ -23,7 +27,9 @@ Ten custom themes for [internetgoschool.com](https://internetgoschool.com): the 
 
 ### Prerequisites
 
-Install the **Stylus** browser extension: [Chrome](https://chrome.google.com/webstore/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/styl-us/)
+Install the **Stylus** browser extension: [Chrome](https://chrome.google.com/webstore/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/styl-us/) | **📱 [Firefox for Android](https://addons.mozilla.org/en-US/android/addon/styl-us/)**
+
+On a phone, use **Firefox for Android**: open its menu, then **Add-ons**, find **Stylus** and add it. Then follow the steps below in Firefox. To pick your themes, open the Firefox menu, then **Add-ons > Stylus**.
 
 ### Install (recommended)
 

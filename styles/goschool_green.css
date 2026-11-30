@@ -547,48 +547,50 @@
        with a hamburger and a slide-in list. It colors the hamburger and
        the list with the page text color, which is dark on a dark bar, so
        they take the menu text color here; the logo gets room to read */
-    nav > .top-row .hamburger,
-    nav > ul.main-menu,
-    nav > ul.main-menu > li {
-        color: var(--igs-nav-text) !important;
-    }
+    @media (max-width: 760px) {
+        nav > .top-row .hamburger,
+        nav > ul.main-menu,
+        nav > ul.main-menu > li {
+            color: var(--igs-nav-text) !important;
+        }
 
-    nav > .top-row .lucide-icon,
-    nav > ul.main-menu .lucide-icon {
-        color: inherit !important;
-    }
+        nav > .top-row .lucide-icon,
+        nav > ul.main-menu .lucide-icon {
+            color: inherit !important;
+        }
 
-    nav > ul.main-menu > li {
-        border-color: color-mix(in srgb, var(--igs-nav-text) 18%, transparent) !important;
-    }
+        nav > ul.main-menu > li {
+            border-color: color-mix(in srgb, var(--igs-nav-text) 18%, transparent) !important;
+        }
 
-    nav > ul.main-menu > li:hover {
-        background-color: var(--igs-nav-hover) !important;
-        color: var(--igs-nav-text-hover) !important;
-    }
+        nav > ul.main-menu > li:hover {
+            background-color: var(--igs-nav-hover) !important;
+            color: var(--igs-nav-text-hover) !important;
+        }
 
-    nav > ul.main-menu > li,
-    nav > ul.sub-menu > li {
-        gap: 10px;
-        padding-left: 16px !important;
-        padding-right: 16px !important;
-    }
+        nav > ul.main-menu > li,
+        nav > ul.sub-menu > li {
+            gap: 10px;
+            padding-left: 16px !important;
+            padding-right: 16px !important;
+        }
 
-    nav > ul.main-menu {
-        box-shadow: 0 8px 18px rgb(0 0 0 / .25);
-    }
+        nav > ul.main-menu {
+            box-shadow: 0 8px 18px rgb(0 0 0 / .25);
+        }
 
-    nav > .top-row {
-        box-shadow: 0 1px 0 var(--igs-border);
-    }
+        nav > .top-row {
+            box-shadow: 0 1px 0 var(--igs-border);
+        }
 
-    nav > .top-row > .nav-logo {
-        width: 84px;
-        height: 30px;
-    }
+        nav > .top-row > .nav-logo {
+            width: 84px;
+            height: 30px;
+        }
 
-    nav > .top-row > .nav-logo::after {
-        background-position: left center;
+        nav > .top-row > .nav-logo::after {
+            background-position: left center;
+        }
     }
 
     /* CARDS: dashboard boxes, lesson panes, comments, popups */
@@ -3670,7 +3672,7 @@
     /* phones (the site's portrait layout): the board edge to edge, without
        the site's 1rem frame and shadow, so the stones are as big as the
        screen allows */
-    @media (max-aspect-ratio: 33/40) {
+    @media (max-width: 560px) and (max-aspect-ratio: 33/40) {
         .p-page > .board {
             padding: 0 !important;
         }
@@ -3743,6 +3745,43 @@
 
     .p-page > .cont.ratings .igs-btn.igs-btn-outline-primary:hover {
         background-color: var(--igs-hover) !important;
+    }
+
+    /* phones: the five buttons are sized by their text, so with larger
+       text "more..." was pushed off the screen. They shrink to share the
+       row, and "more..." keeps only its dots icon */
+    @media (max-width: 560px) {
+        .p-page > .cont.ratings {
+            gap: 4px;
+            padding: 0 8px !important;
+        }
+
+        .p-page > .cont.ratings > .btn-margins {
+            min-width: 0;
+        }
+
+        .p-page > .cont.ratings .igs-btn {
+            padding: 6px 2px !important;
+            font-size: 11px !important;
+        }
+
+        .p-page > .cont.ratings .igs-btn::first-line {
+            font-size: 14px;
+        }
+
+        .p-page > .cont.ratings > .btn-margins:has(> .igs-btn-outline-primary) {
+            flex: .55 1 0;
+        }
+
+        .p-page > .cont.ratings .igs-btn.igs-btn-outline-primary {
+            font-size: 0 !important;
+        }
+
+        .p-page > .cont.ratings .igs-btn.igs-btn-outline-primary::before {
+            width: 20px;
+            height: 20px;
+            opacity: 1;
+        }
     }
 
     /* MORE ACTIONS (problem viewer, "more..."): the site wraps seven
@@ -4887,6 +4926,22 @@
         margin: 0;
     }
 
+    /* DASHBOARD on phones: the site's card grid (Daily Goal) has columns
+       that won't shrink below their content, so with larger text (e.g.
+       Firefox's font size setting) the New / Learning / Review tiles made
+       the column wider than the screen: the page scrolled sideways, the
+       menu bar stopped short and the cards were cut off on the left */
+    @media (max-width: 560px) {
+        .user-home-container > .column {
+            min-width: 0 !important;
+            max-width: 100% !important;
+        }
+
+        .user-home-container .outer-container {
+            grid-template-columns: minmax(0, .8fr) repeat(6, minmax(0, 1fr)) minmax(0, .8fr);
+        }
+    }
+
     /* DAILY GOAL progress bar: taller and rounded, striped "extra" part */
     .progress-area.igs-progress {
         height: 22px;
@@ -4939,6 +4994,20 @@
         text-indent: calc(100% + 10px);
         line-height: 20px;
         white-space: nowrap;
+    }
+
+    /* phones: the bar is short enough that 20-29% doesn't fit the count
+       either ("2 of 10 done" was cut off), so it moves out too */
+    @media (max-width: 560px) {
+        .progress-area .igs-bg-success[style*="width: 2"] {
+            display: block !important;
+            overflow: visible !important;
+            color: var(--igs-text) !important;
+            text-align: left !important;
+            text-indent: calc(100% + 10px);
+            line-height: 20px;
+            white-space: nowrap;
+        }
     }
     .progress-area .igs-bg-secondary {
         background-color: var(--igs-progress-extra) !important;
@@ -6345,17 +6414,19 @@
     /* phones (portrait layout): the site gives the title 15% of the
        screen height, so the pill floats in an empty band; it takes only
        the room it needs and the move tree below gets the rest */
-    .lecture-container.portrait-no-subs {
-        grid-template-rows: auto calc(var(--vh) * 15) 100vw 4rem 0 1fr;
-    }
+    @media (max-width: 560px) {
+        .lecture-container.portrait-no-subs {
+            grid-template-rows: auto calc(var(--vh) * 15) 100vw 4rem 0 1fr;
+        }
 
-    .lecture-container.portrait-with-subs {
-        grid-template-rows: auto calc(var(--vh) * 15) 100vw 4rem 7rem 1fr;
-    }
+        .lecture-container.portrait-with-subs {
+            grid-template-rows: auto calc(var(--vh) * 15) 100vw 4rem 7rem 1fr;
+        }
 
-    .lecture-container[class*="portrait"] > .title {
-        padding-top: 10px;
-        padding-bottom: 10px;
+        .lecture-container[class*="portrait"] > .title {
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
     }
 
     /* STORE: the plan you are on */
