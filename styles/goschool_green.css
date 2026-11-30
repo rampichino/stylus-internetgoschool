@@ -6653,6 +6653,46 @@
             padding-top: 10px;
             padding-bottom: 10px;
         }
+
+        /* the comment band under the title (another 15% of the screen)
+           takes no room while there is no comment to show */
+        .lecture-container.portrait-no-subs:has(> .comments:empty) {
+            grid-template-rows: auto 0 100vw 4rem 0 1fr;
+        }
+
+        .lecture-container.portrait-with-subs:has(> .comments:empty) {
+            grid-template-rows: auto 0 100vw 4rem 7rem 1fr;
+        }
+
+        .lecture-container[class*="portrait"] > .comments:empty {
+            padding: 0 !important;
+        }
+
+        /* the title pill: smaller text, and a card shape when it wraps
+           over two or three lines */
+        .lecture-container .title > a.link {
+            padding: 7px 14px 7px 12px;
+            border-radius: 14px;
+            font-size: 13.5px !important;
+        }
+
+        /* player controls: each icon had 9px on both sides, so with
+           larger text the share icon ran off the right edge */
+        .control-bar__body {
+            padding: 0 4px;
+        }
+
+        .control-bar__body__btn-group {
+            min-width: 0;
+        }
+
+        .control-bar .player-icon.player-icon {
+            margin: 0 6px;
+        }
+
+        .control-bar .timer-display {
+            white-space: nowrap;
+        }
     }
 
     /* STORE: the plan you are on */
