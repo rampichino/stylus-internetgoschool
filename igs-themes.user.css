@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Internet Go School Themes
 @namespace      github.com/rampichino/stylus-internetgoschool
-@version        2.7.3
+@version        2.7.4
 @description    Ten themes for internetgoschool.com (Classic green, Kaya wood, Momiji, Seigaiha sea, Kaki persimmon, Fuji at dawn, Sakura, Karesansui, Dark mode, Chōchin lanterns) with automatic day/night switching.
 @author         rampichino
 @homepageURL    https://github.com/rampichino/stylus-internetgoschool
@@ -4974,6 +4974,17 @@ all
         .comments.comments {
             font-size: 17px;
             line-height: 1.35;
+        }
+
+        /* the site keeps at least 5rem for the question even when a
+           problem has none, an empty band above the board; the row now
+           fits its text, and nothing when there is none */
+        .p-page.p-page:not(.inactive-page) {
+            grid-template-rows: auto auto auto auto 100vw auto !important;
+        }
+
+        .p-page > .comments:empty {
+            padding: 0 !important;
         }
 
         .p-page > .prog-cont.prog-cont > .text-block.text-block {   /* the site pins it with an !important rule */

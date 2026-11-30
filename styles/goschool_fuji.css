@@ -3588,6 +3588,17 @@
             line-height: 1.35;
         }
 
+        /* the site keeps at least 5rem for the question even when a
+           problem has none, an empty band above the board; the row now
+           fits its text, and nothing when there is none */
+        .p-page.p-page:not(.inactive-page) {
+            grid-template-rows: auto auto auto auto 100vw auto !important;
+        }
+
+        .p-page > .comments:empty {
+            padding: 0 !important;
+        }
+
         .p-page > .prog-cont.prog-cont > .text-block.text-block {   /* the site pins it with an !important rule */
             left: auto !important;
             right: 8px !important;
