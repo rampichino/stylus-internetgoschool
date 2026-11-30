@@ -543,6 +543,54 @@
         }
     }
 
+    /* PHONE MENU: on narrow screens the site swaps the bar for a top row
+       with a hamburger and a slide-in list. It colors the hamburger and
+       the list with the page text color, which is dark on a dark bar, so
+       they take the menu text color here; the logo gets room to read */
+    nav > .top-row .hamburger,
+    nav > ul.main-menu,
+    nav > ul.main-menu > li {
+        color: var(--igs-nav-text) !important;
+    }
+
+    nav > .top-row .lucide-icon,
+    nav > ul.main-menu .lucide-icon {
+        color: inherit !important;
+    }
+
+    nav > ul.main-menu > li {
+        border-color: color-mix(in srgb, var(--igs-nav-text) 18%, transparent) !important;
+    }
+
+    nav > ul.main-menu > li:hover {
+        background-color: var(--igs-nav-hover) !important;
+        color: var(--igs-nav-text-hover) !important;
+    }
+
+    nav > ul.main-menu > li,
+    nav > ul.sub-menu > li {
+        gap: 10px;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    nav > ul.main-menu {
+        box-shadow: 0 8px 18px rgb(0 0 0 / .25);
+    }
+
+    nav > .top-row {
+        box-shadow: 0 1px 0 var(--igs-border);
+    }
+
+    nav > .top-row > .nav-logo {
+        width: 84px;
+        height: 30px;
+    }
+
+    nav > .top-row > .nav-logo::after {
+        background-position: left center;
+    }
+
     /* CARDS: dashboard boxes, lesson panes, comments, popups */
     .outer-container.outer-container {
         background-color: var(--igs-surface);
@@ -3582,6 +3630,56 @@
         color: var(--igs-muted);
     }
 
+    /* phones: five buttons side by side don't fit with icon and label in
+       a row (the page scrolled sideways), so the icon sits above the
+       label, and the row grows to fit them */
+    @media (max-width: 560px) {
+        .p-page > .cont.navigation {
+            gap: 4px;
+            height: auto !important;
+            margin-bottom: 6px;
+            padding: 0 8px !important;
+        }
+
+        .p-page > .cont.navigation > .btn-margins {
+            min-width: 0;
+            height: auto !important;
+        }
+
+        .p-page > .cont.navigation .igs-btn,
+        .p-page > .cont.navigation .stone-container {
+            flex-direction: column;
+            gap: 3px;
+            height: 48px;
+            padding: 4px 2px !important;
+            font-size: 11px !important;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .p-page > .cont.navigation .stone-container .stone-img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .p-page > .cont.navigation .stone-container::after {
+            font-size: 11px;
+        }
+    }
+
+    /* phones (the site's portrait layout): the board edge to edge, without
+       the site's 1rem frame and shadow, so the stones are as big as the
+       screen allows */
+    @media (max-aspect-ratio: 33/40) {
+        .p-page > .board {
+            padding: 0 !important;
+        }
+
+        .p-page > .board > .goban {
+            box-shadow: none !important;
+        }
+    }
+
     /* RATING BUTTONS (forgot / hard / good / easy / more...): rounded,
        with a gap; the rating word bold and the interval smaller below */
     .p-page > .cont.ratings {
@@ -3986,6 +4084,19 @@
 
     .d-card__goban.d-card__goban {
         margin-top: -8px;   /* board flush under the comment strip */
+    }
+
+    /* phones: each thread card runs edge to edge, so its board is as
+       wide as the screen */
+    @media (max-width: 560px) {
+        .d-card.d-card {
+            width: calc(100% + 32px) !important;
+            max-width: none !important;
+            margin: 0 -16px !important;
+            border-left: 0;
+            border-right: 0;
+            border-radius: 0;
+        }
     }
 
     div.d-card__buttons-area.d-card__buttons-area {
@@ -4647,6 +4758,33 @@
         font-weight: 700 !important;
         font-variant-numeric: tabular-nums;
         line-height: 1.25;
+    }
+
+    /* phones: the tiles and the count pills fit their 55px columns, so
+       the totals line up over the rows instead of spilling out */
+    @media (max-width: 560px) {
+        .legend-area > .badge-cell,
+        .subtitle-area > .badge-cell {
+            min-width: 0;
+            margin: 0 2px;
+        }
+
+        .legend-area .legend {
+            font-size: 8.5px;
+            letter-spacing: .01em;
+        }
+
+        .subtitle-area > .badge-cell > .igs-badge {
+            font-size: 14.5px !important;
+        }
+
+        .badge-cell > .igs-badge {
+            box-sizing: border-box;
+            width: calc(100% - 6px);
+            min-width: 0;
+            padding: 2px 4px !important;
+            font-size: 12.5px !important;
+        }
     }
 
     /* PROBLEMS STREAK */
@@ -6202,6 +6340,22 @@
         border-color: var(--igs-accent-strong);
         background-color: color-mix(in srgb, var(--igs-accent-strong) 8%, var(--igs-surface));
         color: var(--igs-accent) !important;
+    }
+
+    /* phones (portrait layout): the site gives the title 15% of the
+       screen height, so the pill floats in an empty band; it takes only
+       the room it needs and the move tree below gets the rest */
+    .lecture-container.portrait-no-subs {
+        grid-template-rows: auto calc(var(--vh) * 15) 100vw 4rem 0 1fr;
+    }
+
+    .lecture-container.portrait-with-subs {
+        grid-template-rows: auto calc(var(--vh) * 15) 100vw 4rem 7rem 1fr;
+    }
+
+    .lecture-container[class*="portrait"] > .title {
+        padding-top: 10px;
+        padding-bottom: 10px;
     }
 
     /* STORE: the plan you are on */
